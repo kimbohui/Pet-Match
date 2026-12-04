@@ -1,0 +1,6 @@
+# 공통 라이브러리 목록 
+streamlit
+pandas
+pillow
+plotly
+pytest
