@@ -19,6 +19,7 @@ SIZE_SCORE = {"소형": 1, "중형": 3, "대형": 5}
 RANK_LABEL = {1: "🥇 1순위", 2: "🥈 2순위", 3: "🥉 3순위"}
 
 SELECTED_KEY = "selected_dog_id"
+SIGNATURE_KEY = "result_signature"
 
 # Streamlit 버전에 따라 "가로 꽉 채우기" 옵션 이름이 달라서 자동으로 맞춤
 if "width" in inspect.signature(st.button).parameters:
@@ -183,10 +184,17 @@ def show_results(results: List[RecommendationResult]) -> None:
 def _render_results(results: List[RecommendationResult]) -> None:
     if not results:
         st.session_state.pop(SELECTED_KEY, None)
+        st.session_state.pop(SIGNATURE_KEY, None)
         _show_empty()
         return
 
     top = _sorted_top(results)
+
+    # 조건을 다시 입력해서 추천 결과가 바뀌면, 예전에 열어 둔 상세 화면은 닫는다
+    signature = tuple((r.dog.dog_id, r.score) for r in top)
+    if st.session_state.get(SIGNATURE_KEY) != signature:
+        st.session_state[SIGNATURE_KEY] = signature
+        st.session_state.pop(SELECTED_KEY, None)
 
     st.header(f"🐾 나에게 맞는 보호견 TOP {len(top)}")
 
