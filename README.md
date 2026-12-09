@@ -12,12 +12,14 @@
 ---
 
 ## 2. 실행 화면 (데모 예시)
-> ※ GitHub `README.md` 편집 화면에서 아래 문구를 지우고 실행 화면 캡처 이미지를 드래그 앤 드롭하면 자동으로 이미지가 삽입됩니다.
-
 * **메인 소개 및 조건 입력 화면**
-  *(여기에 조건 입력 화면 스크린샷을 드래그하여 첨부하세요)*
+  *매인 소개 화면 <img width="935" height="806" alt="image" src="https://github.com/user-attachments/assets/3f1bb70e-6f4e-4990-a76a-e6dbcfac0ba2" />
+
+  *조건 입력 화면 <img width="900" height="757" alt="image" src="https://github.com/user-attachments/assets/bad59731-5be3-4c3a-ab81-88d85c154ec0" />
+
 * **맞춤형 보호견 TOP 3 추천 결과 및 상세 화면**
-  *(여기에 추천 결과 화면 스크린샷을 드래그하여 첨부하세요)*
+  *<img width="903" height="857" alt="image" src="https://github.com/user-attachments/assets/8ba3cef7-6765-4523-90cb-3b37ff87412b" />
+
 
 ---
 
@@ -34,8 +36,7 @@
 
 ### 1) 저장소 복제 (Clone)
 ```bash
-git clone [https://github.com/kimbohui/Pet-Match.git](https://github.com/kimbohui/Pet-Match.git)
-cd Pet-Match
+git clone https://github.com/kimbohui/Pet-Match.git
 ```
 
 ### 2) 필수 패키지 설치
